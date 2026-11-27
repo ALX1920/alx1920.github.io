@@ -38,6 +38,15 @@ Esto dejó el proyecto más limpio y fácil de mantener.
 - Se respeta `prefers-reduced-motion`: se pausa la animación del canvas y del círculo si el usuario lo prefiere así.
 - `<div>` de nombre/dominio pasaron a `<h1>`/`<p>` y los links a un `<nav>`, para mejor semántica y SEO.
 
+## Tercera pasada: accesibilidad, rendimiento y SEO
+
+- Los CSS vuelven a cargarse con varios `<link>` en lugar de `@import`, para que el navegador los descargue en paralelo.
+- El círculo y los textos escalan también con la altura (`min(vw, vh)`), así los botones no se cortan en móviles en horizontal.
+- El contenido queda por encima del tinte rojo del "malware".
+- Los destellos del glitch y del tinte rojo se suavizaron para quedar por debajo de 3 por segundo (WCAG 2.3.1).
+- El canvas usa `requestAnimationFrame` (se pausa con la pestaña oculta) y se escala por `devicePixelRatio` (nítido en Retina).
+- Se agregaron `canonical` y etiquetas Open Graph para la vista previa al compartir el enlace.
+
 ## Responsividad real
 
 - Se reemplazaron los tamaños fijos por `clamp()` y `vw`.

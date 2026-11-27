@@ -20,7 +20,7 @@ domain/
 │   └── script.js
 │
 └── styles/
-    ├── main.css          (importa los componentes de abajo)
+    ├── main.css          (estilos globales; todo se carga con <link> desde index.html)
     └── components/
         ├── base.css
         ├── circle.css

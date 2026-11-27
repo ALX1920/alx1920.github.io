@@ -149,7 +149,34 @@ Se generó un favicon a partir del logo `{AM}` del círculo (mismo diseño: fond
 
 > Nota: a 16×16 el detalle de `{AM}` se pierde un poco (queda como una mancha verde reconocible); es una limitación normal de favicons con texto pequeño, no un error.
 
-## 5. Resumen de archivos tocados
+## 5. Revisión: accesibilidad, rendimiento y SEO
+
+### 5.1 CSS
+- **`@import` → `<link>`**: `index.html` carga los 4 componentes y `main.css` por separado. Con `@import` el navegador tenía que descargar `main.css` antes de descubrir los demás (descarga en cadena, bloquea el render).
+- **Layout en pantallas bajas**: `body` pasó de `height: 100vh; overflow: hidden` a `min-height: 100dvh` con `overflow-x: hidden`. El círculo usa `clamp(150px, min(26vw, 38vh), 460px)` y los textos `min(vw, vh)`, para que todo quepa en móviles en horizontal.
+- **Tinte rojo sobre el texto**: `.content` ahora tiene `position: relative; z-index: 10` (antes el `z-index` de `.name`/`.domain` no hacía nada porque no tenían `position`). El canvas pasó a `position: fixed`.
+- **`{AM}` al doble de velocidad**: `.circle-inner` ya no repite `spin3d` (las rotaciones se sumaban con el padre); solo conserva `blink`.
+- **Destellos (WCAG 2.3.1)**: `glitch-3` dura 1.35s × 2 con opacidad mínima de 0.5; `glitch-2` no baja de 0.7; `danger-pulse-3` hace un solo pulso suave por ciclo.
+- `buttons.css`: el espaciado usa `nav { display: flex; gap }` en lugar de `.btn + .btn`, y la transición se limita a `color`, `text-shadow` y `transform`.
+- Se quitó `html, body { height: 100% }` de `base.css` (se contradecía con `100vh`).
+
+### 5.2 `script.js`
+- `setInterval` → `requestAnimationFrame` limitado a 75ms por frame (se pausa con la pestaña oculta).
+- El canvas se escala por `devicePixelRatio`.
+- Las clases de glitch se quitan en `animationend`; se eliminó `glitchMs`, así la duración solo vive en el CSS.
+- Las columnas de malware se eligen con Fisher-Yates en lugar del `while` con `guard`.
+- `prefers-reduced-motion` se escucha en vivo (arranca o detiene la animación).
+- Si la pestaña está oculta, el malware se pospone sin avanzar el ciclo.
+
+### 5.3 HTML y manifest
+- `<link rel="canonical">` y etiquetas Open Graph / Twitter.
+- `.content` pasó a `<main>`; el círculo tiene `aria-hidden="true"` (antes se leía "llave A M llave").
+- Los links a CV/Portfolio ya no abren otra pestaña (son subdominios propios, y `noreferrer` ocultaba el origen en las analíticas).
+- `site.webmanifest`: se agregaron `start_url` y `scope`; `display` pasó a `browser`.
+
+---
+
+## 6. Resumen de archivos tocados
 
 ```
 domain/
