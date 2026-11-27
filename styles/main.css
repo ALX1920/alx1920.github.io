@@ -1,14 +1,16 @@
-/* ===== COMPONENTES ===== */
-@import url("components/base.css");
-@import url("components/circle.css");
-@import url("components/buttons.css");
-@import url("components/animations.css");
+/* Los componentes (base, circle, buttons, animations) se cargan
+   con <link> en index.html para que se descarguen en paralelo. */
 
 /* ===== GLOBAL ===== */
-body {
-    height: 100vh;
+html {
     background: #000;
-    overflow: hidden;
+    overflow-x: hidden; /* el glitch desplaza el contenido unos px */
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh; /* respeta la barra de direcciones en móvil */
+    overflow-x: hidden;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -19,20 +21,23 @@ body {
 
 /* Contenedor del contenido principal (todo menos el canvas) */
 .content {
+    position: relative;
+    z-index: 10; /* por encima del canvas y del tinte rojo */
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    padding: 24px 16px;
+    text-align: center;
 }
 
 /* ===== MATRIX CANVAS ===== */
 canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: fixed;
+    inset: 0;
     width: 100%;
     height: 100%;
-    z-index: -1;
+    z-index: 0;
     opacity: 0.35;
     pointer-events: none;
 }
@@ -44,27 +49,25 @@ canvas {
     background-clip: text;
     color: transparent;
     filter: drop-shadow(0 0 6px #00ff55);
-    z-index: 10;
 }
 
-/* Tamaños responsivos */
+/* Tamaños responsivos: escalan con el ancho y también con el alto,
+   para que todo quepa en móviles en horizontal */
 .name {
     margin-top: 20px;
-    font-size: clamp(36px, 5.6vw, 82px);
+    font-size: clamp(28px, min(5.6vw, 8vh), 82px);
     font-weight: 600;
 }
 
 .domain {
-    font-size: clamp(23px, 3.4vw, 48px);
+    font-size: clamp(18px, min(3.4vw, 5vh), 48px);
     opacity: 0.9;
 }
 
 /* ===== ACCESIBILIDAD ===== */
 @media (prefers-reduced-motion: reduce) {
     .circle,
-    .circle-inner {
-        animation: none;
-    }
+    .circle-inner,
     .content.glitch-1,
     .content.glitch-2,
     .content.glitch-3,

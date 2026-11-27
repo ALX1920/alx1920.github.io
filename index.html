@@ -6,6 +6,16 @@
     <meta name="description" content="Alejandro Martínez — Desarrollador. CV y portfolio.">
     <meta name="color-scheme" content="dark">
     <title>Alejandro Martínez</title>
+    <link rel="canonical" href="https://alejandromtz.dev/">
+
+    <!-- Vista previa al compartir (LinkedIn, WhatsApp, X, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://alejandromtz.dev/">
+    <meta property="og:title" content="Alejandro Martínez">
+    <meta property="og:description" content="Desarrollador. CV y portfolio.">
+    <meta property="og:image" content="https://alejandromtz.dev/favicon/android-chrome-512x512.png">
+    <meta property="og:locale" content="es_MX">
+    <meta name="twitter:card" content="summary">
 
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
@@ -14,6 +24,11 @@
     <link rel="manifest" href="favicon/site.webmanifest">
     <meta name="theme-color" content="#000000">
 
+    <!-- Se cargan en paralelo (con @import se descargaban en cadena) -->
+    <link rel="stylesheet" href="styles/components/base.css">
+    <link rel="stylesheet" href="styles/components/circle.css">
+    <link rel="stylesheet" href="styles/components/buttons.css">
+    <link rel="stylesheet" href="styles/components/animations.css">
     <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
@@ -21,19 +36,19 @@
 <canvas id="matrix" aria-hidden="true"></canvas>
 <div id="danger-overlay" class="danger-overlay" aria-hidden="true"></div>
 
-<div class="content">
-    <div class="circle">
+<main class="content">
+    <div class="circle" aria-hidden="true">
         <div class="circle-inner">{AM}</div>
     </div>
 
     <h1 class="name">Alejandro Martínez</h1>
     <p class="domain">alejandromtz.dev</p>
 
-    <nav>
-        <a href="https://cv.alejandromtz.dev" class="btn" target="_blank" rel="noopener noreferrer">CV</a>
-        <a href="https://portfolio.alejandromtz.dev" class="btn" target="_blank" rel="noopener noreferrer">Portfolio</a>
+    <nav aria-label="Enlaces principales">
+        <a href="https://cv.alejandromtz.dev" class="btn">CV</a>
+        <a href="https://portfolio.alejandromtz.dev" class="btn">Portfolio</a>
     </nav>
-</div>
+</main>
 
 <script src="scripts/script.js" defer></script>
 </body>

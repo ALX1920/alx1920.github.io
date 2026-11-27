@@ -1,8 +1,9 @@
 /* ===== CIRCLE COMPONENT ===== */
 
 .circle {
-    width: clamp(240px, 26vw, 460px);
-    height: clamp(240px, 26vw, 460px);
+    /* Escala con el ancho y el alto: en pantallas bajas se encoge */
+    width: clamp(150px, min(26vw, 38vh), 460px);
+    height: clamp(150px, min(26vw, 38vh), 460px);
     border-radius: 50%;
     padding: 6px;
 
@@ -30,9 +31,11 @@
     align-items: center;
 
     color: #00ff55;
-    font-size: clamp(52px, 7vw, 108px);
+    font-size: clamp(36px, min(7vw, 10vh), 108px);
     font-weight: bold;
 
-    animation: spin3d 10s linear infinite, blink 1.2s infinite;
+    /* Solo parpadea: el giro ya lo hereda de .circle (si también gira,
+       las rotaciones se suman y va al doble de velocidad) */
+    animation: blink 1.2s infinite;
 }
 

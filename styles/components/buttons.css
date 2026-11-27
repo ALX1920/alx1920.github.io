@@ -1,8 +1,15 @@
 /* ===== BOTONES (CV / Portfolio) ===== */
 
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
 .btn {
     display: inline-block;
-    margin-top: 20px;
     color: #00ff55;
     font-size: clamp(18px, 2vw, 28px);
     font-weight: 600;
@@ -14,11 +21,7 @@
     background: none;
     border: none;
 
-    transition: 0.3s ease;
-}
-
-.btn + .btn {
-    margin-left: 20px;
+    transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .btn:hover,
