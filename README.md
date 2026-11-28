@@ -47,6 +47,12 @@ Esto dejó el proyecto más limpio y fácil de mantener.
 - El canvas usa `requestAnimationFrame` (se pausa con la pestaña oculta) y se escala por `devicePixelRatio` (nítido en Retina).
 - Se agregaron `canonical` y etiquetas Open Graph para la vista previa al compartir el enlace.
 
+## Seguridad y SEO
+
+- Content-Security-Policy y política de referrer declaradas con `<meta>`.
+- `security.txt`, `robots.txt`, `sitemap.xml`, datos estructurados JSON-LD y una página `404.html` propia.
+- Recordatorio: renovar `Expires` en `.well-known/security.txt` antes del 2027-11-27.
+
 ## Responsividad real
 
 - Se reemplazaron los tamaños fijos por `clamp()` y `vw`.

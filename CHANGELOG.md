@@ -174,9 +174,22 @@ Se generó un favicon a partir del logo `{AM}` del círculo (mismo diseño: fond
 - Los links a CV/Portfolio ya no abren otra pestaña (son subdominios propios, y `noreferrer` ocultaba el origen en las analíticas).
 - `site.webmanifest`: se agregaron `start_url` y `scope`; `display` pasó a `browser`.
 
+## 6. Seguridad y profesionalismo
+
+### 6.1 Seguridad
+- **Content-Security-Policy** con `<meta http-equiv>` en `index.html` y `404.html` (GitHub Pages no permite headers). Solo se permiten scripts, estilos e imágenes del propio dominio; el sitio no tiene código inline, así que no se rompe nada.
+- `<meta name="referrer" content="strict-origin-when-cross-origin">`.
+- `/.well-known/security.txt` (RFC 9116) con el canal de contacto para reportar vulnerabilidades. **Caduca el 2027-11-27**: hay que renovar la fecha `Expires` antes.
+- `.nojekyll`: GitHub Pages sirve los archivos tal cual (sin Jekyll, que ignoraba la carpeta `.well-known`).
+
+### 6.2 Profesionalismo / SEO
+- `404.html` con el mismo estilo Matrix (rutas absolutas y `noindex`).
+- `robots.txt` y `sitemap.xml`.
+- Datos estructurados JSON-LD (`Person`) con enlaces a GitHub, CV y Portfolio.
+
 ---
 
-## 6. Resumen de archivos tocados
+## 7. Resumen de archivos tocados
 
 ```
 domain/

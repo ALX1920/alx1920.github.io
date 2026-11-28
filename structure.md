@@ -5,8 +5,15 @@ domain/
 ├── CHANGELOG.md
 ├── README.md
 ├── structure.md
+├── .nojekyll           (sirve los archivos sin Jekyll)
 ├── index.html
+├── 404.html            (página de error con el mismo estilo)
+├── robots.txt
+├── sitemap.xml
 ├── favicon.ico
+│
+├── .well-known/
+│   └── security.txt    (contacto de seguridad, RFC 9116)
 │
 ├── favicon/
 │   ├── favicon-16x16.png
