@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex">
+    <title>404 — Página no encontrada · Alejandro Martínez</title>
+
+    <!-- Rutas absolutas: GitHub Pages sirve esta página en cualquier URL inexistente -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+    <meta name="theme-color" content="#000000">
+
+    <link rel="stylesheet" href="/styles/components/base.css">
+    <link rel="stylesheet" href="/styles/components/circle.css">
+    <link rel="stylesheet" href="/styles/components/buttons.css">
+    <link rel="stylesheet" href="/styles/components/animations.css">
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div id="danger-overlay" class="danger-overlay" aria-hidden="true"></div>
+
+<main class="content">
+    <div class="circle" aria-hidden="true">
+        <div class="circle-inner">{404}</div>
+    </div>
+
+    <h1 class="name">Página no encontrada</h1>
+    <p class="domain">Esta ruta no existe en alejandromtz.dev</p>
+
+    <nav aria-label="Enlaces principales">
+        <a href="/" class="btn">Volver al inicio</a>
+    </nav>
+</main>
+
+<script src="/scripts/script.js" defer></script>
+</body>
+</html>

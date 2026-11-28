@@ -1,0 +1,7 @@
+# Política de contacto de seguridad (RFC 9116)
+# Si encuentras una vulnerabilidad en alejandromtz.dev o sus subdominios,
+# avísame por aquí antes de hacerla pública.
+Contact: https://github.com/ALX1920
+Expires: 2027-11-27T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://alejandromtz.dev/.well-known/security.txt
