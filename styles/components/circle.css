@@ -1,9 +1,10 @@
 /* ===== CIRCLE COMPONENT ===== */
 
 .circle {
-    /* Escala con el ancho y el alto: en pantallas bajas se encoge */
-    width: clamp(150px, min(26vw, 38vh), 460px);
-    height: clamp(150px, min(26vw, 38vh), 460px);
+    /* Al menos 240px (o 26vw) en celular vertical, pero nunca más del
+       38% del alto, para que quepa en celular horizontal */
+    width: clamp(150px, min(max(26vw, 240px), 38vh), 460px);
+    height: clamp(150px, min(max(26vw, 240px), 38vh), 460px);
     border-radius: 50%;
     padding: 6px;
 
@@ -15,7 +16,6 @@
     align-items: center;
 
     animation: spin3d 10s linear infinite;
-    transform-style: preserve-3d;
     position: relative;
     z-index: 10;
 }
@@ -31,7 +31,7 @@
     align-items: center;
 
     color: #00ff55;
-    font-size: clamp(36px, min(7vw, 10vh), 108px);
+    font-size: clamp(36px, min(max(7vw, 52px), 10vh), 108px);
     font-weight: bold;
 
     /* Solo parpadea: el giro ya lo hereda de .circle (si también gira,

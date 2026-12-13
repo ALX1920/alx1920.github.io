@@ -4,18 +4,19 @@
 /* ===== GLOBAL ===== */
 html {
     background: #000;
-    overflow-x: hidden; /* el glitch desplaza el contenido unos px */
+    /* El glitch desplaza el contenido unos px. "clip" (a diferencia de
+       "hidden") no convierte la página en un contenedor con scroll. */
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
     min-height: 100vh;
     min-height: 100dvh; /* respeta la barra de direcciones en móvil */
-    overflow-x: hidden;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    perspective: 1000px;
     font-family: Arial, sans-serif;
 }
 
@@ -29,6 +30,10 @@ body {
     gap: 10px;
     padding: 24px 16px;
     text-align: center;
+    /* Aquí y no en body: la perspectiva solo afecta a los hijos directos
+       (el círculo), y en body convertía a body en la referencia de los
+       elementos position: fixed (canvas y tinte rojo) */
+    perspective: 1000px;
 }
 
 /* ===== MATRIX CANVAS ===== */
@@ -55,12 +60,12 @@ canvas {
    para que todo quepa en móviles en horizontal */
 .name {
     margin-top: 20px;
-    font-size: clamp(28px, min(5.6vw, 8vh), 82px);
+    font-size: clamp(28px, min(max(5.6vw, 36px), 8vh), 82px);
     font-weight: 600;
 }
 
 .domain {
-    font-size: clamp(18px, min(3.4vw, 5vh), 48px);
+    font-size: clamp(18px, min(max(3.4vw, 23px), 5vh), 48px);
     opacity: 0.9;
 }
 
