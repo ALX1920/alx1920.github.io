@@ -187,6 +187,14 @@ Se generó un favicon a partir del logo `{AM}` del círculo (mismo diseño: fond
 - `robots.txt` y `sitemap.xml`.
 - Datos estructurados JSON-LD (`Person`) con enlaces a GitHub, CV y Portfolio.
 
+### 6.3 Correcciones tras la revisión
+- **Tamaños en celular vertical**: con `min(26vw, 38vh)` el círculo bajaba a 150px en un celular de 375px de ancho (antes 240px). Ahora usa `min(max(26vw, 240px), 38vh)`, y lo mismo para `{AM}` (52px), nombre (36px) y dominio (23px). En horizontal sigue cabiendo y en escritorio no cambia.
+- **Área táctil de los botones**: medían 25×21px. Con `padding: 12px 10px` miden 45px de alto en móvil (mínimo recomendado: 44px); la separación visual sigue siendo de 20px.
+- **`perspective`**: pasó de `body` a `.content`. En `body` no llegaba al círculo (solo afecta a hijos directos) y convertía a `body` en la referencia de los elementos `position: fixed`.
+- **Overflow**: solo `html { overflow-x: clip }` (con `hidden` como respaldo). Antes `body` también tenía `overflow-x: hidden` y se volvía un contenedor con scroll propio.
+- Se quitó `transform-style: preserve-3d` de `.circle` (el `filter` del mismo elemento lo anulaba).
+- **`security.txt`**: el `Contact:` apuntaba al perfil de GitHub, que no permite mensajes privados. Se activó el reporte privado de vulnerabilidades del repo y ahora apunta a `/security/advisories/new`.
+
 ---
 
 ## 7. Resumen de archivos tocados
